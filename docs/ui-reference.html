@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দোকান খাতা · প্ল্যাটফর্ম — UI reference</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap">
+<style>
+/* =====================================================================
+   UI REFERENCE — approved design for the platform admin app (11/12/2026).
+   Build the real app to match this file. One responsive layout:
+   wide (>= 768px) = sidebar + tables; narrow (< 768px) = top bar + cards,
+   fixed bottom buttons, dialogs become bottom sheets.
+   The viewer around the frames (dark bar) is NOT part of the app.
+   ===================================================================== */
+:root{
+  --brand:#17663F; --brand-soft:#E4F1E9; --brand-ink:#0F4A2D;
+  --bg:#F3F5F4; --surface:#FFFFFF; --line:#E4E9E6; --line2:#D8E0DB; --row:#EEF1EF;
+  --ink:#16211B; --ink2:#5B6A62; --ink3:#8A968F;
+  --warn-bg:#FEF3D6; --warn:#8A4B00; --out-bg:#FDECEA; --out:#8F1B12; --out-strong:#B42318;
+  --radius:12px;
+  --font:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif; /* digits: Noto subset; text: Hind Siliguri */
+}
+*{box-sizing:border-box}
+body{margin:0;background:#2A312D;font-family:var(--font);color:var(--ink)}
+
+/* ---------- viewer (not part of the app) ---------- */
+.viewer{position:sticky;top:0;z-index:10;background:#1C221F;color:#E6EEE9;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.viewer b{font-weight:600;margin-right:6px}
+.viewer button{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:99px;border:1px solid #3A4740;background:transparent;color:#E6EEE9;cursor:pointer}
+.viewer button.on{background:#17663F;border-color:#17663F}
+.viewer .sep{width:1px;height:22px;background:#3A4740;margin:0 4px}
+.stage{padding:20px;display:flex;justify-content:center}
+.frame{background:var(--bg);overflow:hidden;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);container-type:inline-size;position:relative}
+.frame.laptop{width:1280px;height:800px}
+.frame.mobile{width:390px;height:800px;border-radius:30px}
+.scaler{transform-origin:top left}
+.note-under{color:#A9B7AF;text-align:center;font-size:12.5px;padding:0 20px 20px}
+
+/* ---------- app shell ---------- */
+.app{display:flex;height:100%;font-size:14px}
+.side{width:220px;flex:none;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:2px 6px 16px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:#3A4740;font-size:14px}
+.nav.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
+.side-foot{margin-top:auto;border-top:1px solid var(--row);padding:10px 6px 0;font-size:12.5px;color:var(--ink2)}
+.side-foot a{color:var(--brand);font-weight:600;text-decoration:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.topbar{display:none}
+.content{flex:1;overflow:auto;padding:22px 28px 28px}
+.en{color:var(--ink3);font-weight:400;font-size:.86em}
+.on-brand .en{color:#CFE6D8}
+
+/* page header */
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.h1{font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sub{font-size:13px;color:var(--ink2);margin-top:3px}
+.back{color:var(--ink2);font-size:20px;text-decoration:none}
+.ph-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* controls */
+.btn{height:40px;border:0;border-radius:11px;background:var(--brand);color:#FFFFFF;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.btn .en{color:#CFE6D8}
+.btn2{height:38px;border-radius:11px;border:1.5px solid var(--brand);color:var(--brand);background:var(--surface);padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.btn-danger{border-color:var(--out-strong);color:var(--out)}
+.btn-full{width:100%}
+.field{display:flex;flex-direction:column;gap:5px}
+.lbl{font-size:12.5px;color:var(--ink2)}
+.in{height:42px;border-radius:11px;border:1px solid var(--line2);background:var(--surface);display:flex;align-items:center;padding:0 12px;font-size:14px}
+.in.focus{border:2px solid var(--brand);box-shadow:0 0 0 4px rgba(23,102,63,.12)}
+.in.err{border:2px solid var(--out-strong)}
+.ph-text{color:#9AA7A0}
+.err-text{font-size:12px;color:var(--out)}
+.search{flex:1;min-width:200px;height:40px;border-radius:11px;border:1px solid var(--line2);background:var(--surface);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--ink3);font-size:13.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2);background:var(--surface)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
+.chip.on .en{color:#CFE6D8}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.sec{font-size:15px;font-weight:600;margin:20px 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mt{font-size:12.5px;color:var(--ink2)}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:500}
+.t-on{background:var(--brand-soft);color:var(--brand-ink)}
+.t-off{background:var(--out-bg);color:var(--out)}
+.t-pending{background:var(--warn-bg);color:var(--warn)}
+.hint{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--row);color:var(--ink2);font-size:11px;cursor:help}
+.banner{border-radius:12px;padding:12px 14px;font-size:13.5px;display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.banner.warn{background:var(--warn-bg);color:var(--warn)}
+.banner.out{background:var(--out-bg);color:var(--out)}
+.banner.ok{background:var(--brand-soft);color:var(--brand-ink)}
+
+/* shop list: table on wide, cards on narrow (same markup) */
+.list-head,.shop{display:grid;grid-template-columns:2.2fr 1.6fr 1fr 1.2fr .8fr;gap:12px;align-items:center;padding:12px 16px}
+.list-head{font-size:12px;font-weight:600;color:var(--ink2);background:#FAFBFA;border-bottom:1px solid var(--row);border-radius:var(--radius) var(--radius) 0 0}
+.shop{border-bottom:1px solid var(--row);font-size:13.5px}
+.shop:last-child{border-bottom:0}
+.shop b{font-weight:600}
+.shop .k{display:none;color:var(--ink3);font-size:11px}
+.fab{display:none}
+
+/* tabs inside a shop page */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:4px 0 16px}
+.tabs span{padding:10px 14px;font-size:14px;color:var(--ink2)}
+.tabs span.on{color:var(--brand);font-weight:600;border-bottom:2px solid var(--brand)}
+
+/* switches */
+.sw-group{padding:8px 16px;font-size:12px;color:var(--ink2);background:#FAFBFA;border-bottom:1px solid var(--row)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--row);font-size:14px}
+.sw:last-child{border-bottom:0}
+.sw.child{padding-left:36px}
+.tg{width:38px;height:22px;border-radius:99px;background:var(--brand);position:relative;flex:none}
+.tg::after{content:'';position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#FFFFFF}
+.tg.off{background:#CFD8D3}.tg.off::after{right:auto;left:2px}
+.tg.lock{background:#9DC7AE}
+.tg.dis{opacity:.45}
+
+/* data rows */
+.up{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--row);font-size:14px}
+.up:last-child{border-bottom:0}
+.ui{width:40px;height:40px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.up .grow{flex:1;min-width:0}
+.up .acts{display:flex;gap:8px}
+
+/* sticky bottom bar (narrow only shows it; wide shows actions inline) */
+.footbar{display:none}
+
+/* dialogs: centered on wide, bottom sheet on narrow */
+.dim{position:absolute;inset:0;background:rgba(10,20,15,.45);display:flex;align-items:center;justify-content:center;z-index:5}
+.dialog{width:440px;background:var(--surface);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.dialog h3{margin:0;font-size:17px}
+.dialog .row-btns{display:flex;gap:8px;justify-content:flex-end}
+.grab{display:none}
+.res-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--row);font-size:14px}
+.res-row:last-child{border-bottom:0}
+.skip{font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--row)}
+
+/* login */
+.login{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.lbox{width:380px;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.lhead{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin-bottom:4px}
+.lhead .logo{width:56px;height:56px;border-radius:16px;font-size:26px}
+
+/* ============== NARROW (< 768px): mobile layout ============== */
+@container (max-width: 767px){
+  .side{display:none}
+  .topbar{display:flex;align-items:center;gap:12px;background:var(--brand);color:#FFFFFF;padding:12px 14px;flex:none}
+  .topbar .t{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.25}
+  .topbar .t small{display:block;font-size:11.5px;font-weight:400;opacity:.85}
+  .topbar .ic{font-size:20px;width:28px;text-align:center}
+  .content{padding:12px 12px 90px}
+  .ph{display:none}
+  .grid2{grid-template-columns:1fr}
+  .toolbar .btn{display:none}
+  .list-head{display:none}
+  .list.card{background:transparent;border:0}
+  .shop{grid-template-columns:1fr auto;background:var(--surface);border:1px solid var(--line);border-radius:13px;margin-bottom:8px;gap:2px 8px;padding:11px 13px}
+  .shop .c-name{grid-column:1}
+  .shop .c-status{grid-column:2;grid-row:1;justify-self:end}
+  .shop .c-owner,.shop .c-menu,.shop .c-date{grid-column:1 / -1;font-size:12px;color:var(--ink2)}
+  .shop .k{display:inline}
+  .fab{display:flex;position:absolute;right:16px;bottom:18px;height:50px;border-radius:99px;background:var(--brand);color:#FFFFFF;align-items:center;gap:6px;padding:0 18px;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,.2);z-index:3}
+  .tabs{background:var(--surface);margin:-12px -12px 12px;padding:0 4px}
+  .tabs span{flex:1;text-align:center;font-size:13px;padding:11px 4px}
+  .wide-only{display:none !important}
+  .footbar{display:flex;position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 12px;gap:8px;z-index:3}
+  .footbar .btn{flex:1;height:46px}
+  .up{flex-wrap:wrap}
+  .up .acts{width:100%;padding-left:54px}
+  .up .acts .btn2{flex:1;height:36px;font-size:12.5px}
+  .dim{align-items:flex-end}
+  .dialog{width:100%;border-radius:20px 20px 0 0;padding:12px 16px 18px}
+  .grab{display:block;width:40px;height:4px;border-radius:9px;background:var(--line2);margin:0 auto}
+  .dialog .row-btns{justify-content:stretch}
+  .dialog .row-btns > *{flex:1}
+  .lbox{border:0;background:transparent;padding:10px}
+}
+@container (min-width: 768px){ .narrow-only{display:none !important} }
+</style>
+</head>
+<body>
+
+<div class="viewer">
+  <b>Screen</b>
+  <span id="screens"></span>
+  <span class="sep"></span>
+  <b>Size</b>
+  <button data-size="laptop" class="on">Laptop 1280</button>
+  <button data-size="mobile">Mobile 390</button>
+</div>
+<div class="stage"><div id="scaler" class="scaler"><div id="frame" class="frame laptop"></div></div></div>
+<div class="note-under" id="note"></div>
+
+<!-- ================= SCREEN TEMPLATES ================= -->
+
+<template id="t-login" data-title="১. লগইন (Login)" data-note="Email + password from the backend .env admin. Error shown under the form: 'ইমেইল বা পাসওয়ার্ড ভুল'.">
+  <div class="app"><div class="login"><div class="lbox">
+    <div class="lhead"><div class="logo">খ</div><div style="font-size:19px;font-weight:700">দোকান খাতা · প্ল্যাটফর্ম</div><div class="mt">শুধু প্ল্যাটফর্ম অ্যাডমিনের জন্য <span class="en">(Platform admin only)</span></div></div>
+    <div class="field"><span class="lbl">ইমেইল <span class="en">(Email)</span></span><div class="in focus">admin@dokankhata.com</div></div>
+    <div class="field"><span class="lbl">পাসওয়ার্ড <span class="en">(Password)</span></span><div class="in">••••••••••</div></div>
+    <button class="btn btn-full" style="height:46px">ঢুকুন <span class="en">(Log in)</span></button>
+  </div></div></div>
+</template>
+
+<template id="t-list" data-title="২. দোকানের তালিকা (Shops)" data-note="Table on laptop, cards on mobile (same rows). Filters: সব / চালু / বন্ধ / সেটআপ বাকি. 'সেটআপ বাকি' = setup file never downloaded. Row click → shop page.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main">
+      <div class="topbar"><span class="ic">☰</span><div class="t">দোকান <span class="en" style="color:#CFE6D8">(Shops)</span><small>মোট ৪ · চালু ৩ · বন্ধ ১</small></div></div>
+      <div class="content">
+        <div class="ph"><div><div class="h1">দোকান <span class="en">(Shops)</span></div><div class="sub">মোট ৪টি · চালু ৩ · বন্ধ ১ · সেটআপ বাকি ১</div></div></div>
+        <div class="toolbar">
+          <div class="search">⌕ দোকান বা মালিকের নাম/নম্বর <span class="en">(Search)</span></div>
+          <div class="chips"><span class="chip on">সব <span class="en">(All)</span></span><span class="chip">চালু <span class="en">(Active)</span></span><span class="chip">বন্ধ <span class="en">(Suspended)</span></span><span class="chip">সেটআপ বাকি <span class="en">(Setup pending)</span></span></div>
+          <button class="btn">＋ নতুন দোকান <span class="en">(New shop)</span></button>
+        </div>
+        <div class="list card">
+          <div class="list-head"><span>দোকান (Shop)</span><span>মালিক (Owner)</span><span>মেনু (Menus)</span><span>অবস্থা (Status)</span><span>তৈরি (Created)</span></div>
+          <div class="shop"><span class="c-name"><b>রাফিয়া টেলিকম</b><br><span class="mt">সদর রোড, ভোলা</span></span><span class="c-owner">রফিক · ০১৭১১-০০০০০০</span><span class="c-menu"><span class="k">মেনু </span>১০ / ১২</span><span class="c-status"><span class="tag t-on">চালু (Active)</span></span><span class="c-date"><span class="k">তৈরি </span>১০/১২/২০২৬</span></div>
+          <div class="shop"><span class="c-name"><b>মা মোবাইল সেন্টার</b><br><span class="mt">বোরহানউদ্দিন</span></span><span class="c-owner">করিম · ০১৮১১-০০০০০২</span><span class="c-menu"><span class="k">মেনু </span>৫ / ১২</span><span class="c-status"><span class="tag t-on">চালু (Active)</span></span><span class="c-date"><span class="k">তৈরি </span>০৯/১২/২০২৬</span></div>
+          <div class="shop"><span class="c-name"><b>নিউ স্টার টেলিকম</b><br><span class="mt">চরফ্যাশন</span></span><span class="c-owner">জামাল · ০১৯১১-০০০০০৩</span><span class="c-menu"><span class="k">মেনু </span>৫ / ১২</span><span class="c-status"><span class="tag t-pending">সেটআপ বাকি (Setup pending)</span></span><span class="c-date"><span class="k">তৈরি </span>০৮/১২/২০২৬</span></div>
+          <div class="shop"><span class="c-name"><b>শাপলা টেলিকম</b><br><span class="mt">নতুন বাজার</span></span><span class="c-owner">সাদেক · ০১৭১১-০০০০০১</span><span class="c-menu"><span class="k">মেনু </span>১২ / ১২</span><span class="c-status"><span class="tag t-off">বন্ধ (Suspended)</span></span><span class="c-date"><span class="k">তৈরি </span>০১/১২/২০২৬</span></div>
+        </div>
+      </div>
+      <div class="fab">＋ নতুন দোকান</div>
+    </div>
+  </div>
+</template>
+
+<template id="t-empty" data-title="৩. খুঁজে পাওয়া যায়নি (No results)" data-note="Empty state for search/filter and for a brand-new platform with no shops ('এখনো কোনো দোকান নেই' + নতুন দোকান button).">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main">
+      <div class="topbar"><span class="ic">☰</span><div class="t">দোকান <span class="en" style="color:#CFE6D8">(Shops)</span></div></div>
+      <div class="content">
+        <div class="ph"><div><div class="h1">দোকান <span class="en">(Shops)</span></div></div></div>
+        <div class="toolbar"><div class="search" style="color:var(--ink)">⌕ কামাল</div><button class="btn">＋ নতুন দোকান <span class="en">(New shop)</span></button></div>
+        <div class="card" style="padding:40px 20px;text-align:center"><div style="font-size:34px">⌕</div><div style="font-weight:600;margin-top:6px">“কামাল” নামে কোনো দোকান পাওয়া যায়নি</div><div class="mt" style="margin-top:4px">No shop found — check the name or mobile number</div></div>
+      </div>
+      <div class="fab">＋ নতুন দোকান</div>
+    </div>
+  </div>
+</template>
+
+<template id="t-new" data-title="৪. নতুন দোকান (New shop)" data-note="Creates shop + first owner in one step. Quick menu buttons set the starting feature switches (fine-tune later on the shop page). Validation errors appear under each field. No forced PIN change for the owner.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main">
+      <div class="topbar"><span class="ic">‹</span><div class="t">নতুন দোকান <span class="en" style="color:#CFE6D8">(New shop)</span></div></div>
+      <div class="content">
+        <div class="ph"><div><div class="h1"><a class="back" href="#">‹</a> নতুন দোকান <span class="en">(New shop)</span></div><div class="sub">দোকান আর তার মালিক একসাথে তৈরি হবে <span class="en">(Shop and owner are created together)</span></div></div></div>
+        <div class="card" style="padding:18px;max-width:760px">
+          <div class="sec" style="margin-top:0">দোকান <span class="en">(Shop)</span></div>
+          <div class="grid2">
+            <div class="field"><span class="lbl">দোকানের নাম * <span class="en">(Shop name)</span></span><div class="in">রাফিয়া টেলিকম</div></div>
+            <div class="field"><span class="lbl">ঠিকানা <span class="en">(Address)</span></span><div class="in">সদর রোড, ভোলা</div></div>
+          </div>
+          <div class="sec">মালিক <span class="en">(Owner)</span></div>
+          <div class="grid2">
+            <div class="field"><span class="lbl">নাম * <span class="en">(Name)</span></span><div class="in">রফিক</div></div>
+            <div class="field"><span class="lbl">মোবাইল * <span class="en">(Mobile)</span></span><div class="in err">০১৭১১-০০০০</div><span class="err-text">১১ সংখ্যার মোবাইল নম্বর দিন (11-digit mobile number)</span></div>
+            <div class="field"><span class="lbl">পিন — ৪ সংখ্যা * <span class="en">(4-digit PIN)</span></span><div class="in">১২৩৪</div><span class="mt">মালিককে নিজে জানিয়ে দিন <span class="en">(Tell the owner yourself)</span></span></div>
+          </div>
+          <div class="sec">মেনু শুরুতে <span class="en">(Starting menus)</span> <span class="hint" title="Quick start. Each menu can be turned on/off later on the shop page.">i</span></div>
+          <div class="chips"><span class="chip on">সব <span class="en">(All)</span></span><span class="chip">শুধু মূল <span class="en">(Basic: বিক্রি, খাতা, মাল)</span></span><span class="chip">মূল + অর্ডার <span class="en">(Basic + Orders)</span></span></div>
+          <div class="wide-only" style="display:flex;gap:8px;margin-top:22px"><button class="btn">দোকান তৈরি করুন <span class="en">(Create shop)</span></button><button class="btn2">বাতিল <span class="en">(Cancel)</span></button></div>
+        </div>
+      </div>
+      <div class="footbar"><button class="btn">দোকান তৈরি করুন <span class="en">(Create)</span></button></div>
+    </div>
+  </div>
+</template>
+
+<template id="t-menus" data-title="৫. দোকান › মেনু (Menus)" data-note="Feature switches (backend plan 18). Always-on items are shown locked. A child (↳) can only be on while its parent is on; turning a parent off turns the child off and disables it. Save writes all switches at once. On mobile, PIN reset / suspend move into the ⋯ menu.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main">
+      <div class="topbar"><span class="ic">‹</span><div class="t">রাফিয়া টেলিকম<small>রফিক · ০১৭১১-০০০০০০</small></div><span class="ic">⋯</span></div>
+      <div class="content">
+        <div class="ph"><div><div class="h1"><a class="back" href="#">‹</a> রাফিয়া টেলিকম <span class="tag t-on">চালু (Active)</span></div><div class="sub">মালিক রফিক · ০১৭১১-০০০০০০ · সদর রোড, ভোলা</div></div>
+          <div class="ph-actions"><button class="btn2">মালিকের পিন রিসেট <span class="en">(Reset owner PIN)</span></button><button class="btn2 btn-danger">দোকান বন্ধ করুন <span class="en">(Suspend)</span></button></div></div>
+        <div class="tabs"><span class="on">মেনু <span class="en">(Menus)</span></span><span>ডেটা ও সেটআপ ফাইল <span class="en">(Data &amp; setup file)</span></span></div>
+        <div class="grid2" style="align-items:start">
+          <div class="card">
+            <div class="sw-group">সবসময় চালু <span class="en">(Always on)</span></div>
+            <div class="sw"><span>হোম, বিক্রি, মাল, মেমো, খাতা, সেটিংস, স্টাফ, ক্যাটাগরি</span><span class="tg lock"></span></div>
+            <div class="sw-group">টাকা <span class="en">(Money)</span></div>
+            <div class="sw"><span>খরচ <span class="en">(Expenses)</span></span><span class="tg"></span></div>
+            <div class="sw"><span>ক্যাশ মেলানো <span class="en">(Cash closing)</span></span><span class="tg"></span></div>
+            <div class="sw"><span>রিপোর্ট <span class="en">(Reports)</span></span><span class="tg"></span></div>
+          </div>
+          <div class="card">
+            <div class="sw-group">মাল ও বিক্রি <span class="en">(Goods &amp; sales)</span></div>
+            <div class="sw"><span>মাল কেনা <span class="en">(Purchases)</span></span><span class="tg"></span></div>
+            <div class="sw child"><span>↳ সাপ্লায়ারকে ফেরত <span class="en">(Supplier returns)</span> <span class="hint" title="Return goods to a supplier. Needs মাল কেনা on.">i</span></span><span class="tg off"></span></div>
+            <div class="sw"><span>অর্ডার <span class="en">(Orders)</span></span><span class="tg"></span></div>
+            <div class="sw"><span>ডেলিভারি <span class="en">(Delivery)</span></span><span class="tg off"></span></div>
+            <div class="sw"><span>ফেরত <span class="en">(Returns)</span></span><span class="tg"></span></div>
+            <div class="sw child"><span>↳ মেরামত <span class="en">(Repairs)</span></span><span class="tg off"></span></div>
+            <div class="sw"><span>মাল তৈরি <span class="en">(Production)</span></span><span class="tg off"></span></div>
+            <div class="sw"><span>লাইন <span class="en">(Lines / areas)</span></span><span class="tg"></span></div>
+            <div class="sw"><span>Excel থেকে আনা <span class="en">(Excel import)</span></span><span class="tg"></span></div>
+          </div>
+        </div>
+        <div class="wide-only" style="margin-top:16px"><button class="btn">রাখুন <span class="en">(Save)</span></button></div>
+      </div>
+      <div class="footbar"><button class="btn">রাখুন <span class="en">(Save)</span></button></div>
+    </div>
+  </div>
+</template>
+
+<template id="t-data" data-title="৬. দোকান › ডেটা ও সেটআপ ফাইল (Data)" data-note="Step 1: three Excel uploads (same templates and checks as the shop app's import). Step 2: download the setup file for the offline tester APK. 'শেষ নামানো' (last download) drives the 'সেটআপ বাকি' label.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main">
+      <div class="topbar"><span class="ic">‹</span><div class="t">রাফিয়া টেলিকম<small>রফিক · ০১৭১১-০০০০০০</small></div><span class="ic">⋯</span></div>
+      <div class="content">
+        <div class="ph"><div><div class="h1"><a class="back" href="#">‹</a> রাফিয়া টেলিকম <span class="tag t-pending">সেটআপ বাকি (Setup pending)</span></div><div class="sub">মালিক রফিক · ০১৭১১-০০০০০০ · সদর রোড, ভোলা</div></div>
+          <div class="ph-actions"><button class="btn2">মালিকের পিন রিসেট <span class="en">(Reset owner PIN)</span></button><button class="btn2 btn-danger">দোকান বন্ধ করুন <span class="en">(Suspend)</span></button></div></div>
+        <div class="tabs"><span>মেনু <span class="en">(Menus)</span></span><span class="on">ডেটা ও সেটআপ ফাইল <span class="en">(Data &amp; setup file)</span></span></div>
+        <div class="sec" style="margin-top:0">১. Excel থেকে ডেটা আনুন <span class="en">(Import from Excel)</span></div>
+        <div class="card">
+          <div class="up"><span class="ui">▢</span><div class="grow"><b style="font-weight:600">মাল</b> <span class="en">(Products)</span><br><span class="mt">শেষবার: ১৯২টি আনা হয়েছে · ১০/১২ ৪:১০</span></div><div class="acts"><button class="btn2">টেমপ্লেট <span class="en">(Template)</span></button><button class="btn2">ফাইল দিন <span class="en">(Upload)</span></button></div></div>
+          <div class="up"><span class="ui">☺</span><div class="grow"><b style="font-weight:600">বায়ার / কাস্টমার</b> <span class="en">(Customers)</span><br><span class="mt">শেষবার: ৪৮ জন · ১০/১২ ৪:৩০</span></div><div class="acts"><button class="btn2">টেমপ্লেট <span class="en">(Template)</span></button><button class="btn2">ফাইল দিন <span class="en">(Upload)</span></button></div></div>
+          <div class="up"><span class="ui">⛟</span><div class="grow"><b style="font-weight:600">সাপ্লায়ার</b> <span class="en">(Suppliers)</span><br><span class="mt">এখনো আনা হয়নি <span class="en">(Not imported yet)</span></span></div><div class="acts"><button class="btn2">টেমপ্লেট <span class="en">(Template)</span></button><button class="btn2">ফাইল দিন <span class="en">(Upload)</span></button></div></div>
+        </div>
+        <div class="sec">২. সেটআপ ফাইল <span class="en">(Setup file for the offline APK)</span> <span class="hint" title="Send this file with the APK on WhatsApp. The owner opens the app, picks the file, and his shop starts.">i</span></div>
+        <div class="card" style="padding:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px"><div style="font-size:14px">মাল ১৯২ · কাস্টমার ৪৮ · সাপ্লায়ার ০ · মেনু ১০/১২</div><div class="mt" style="margin-top:3px">মালিক অ্যাপে এই ফাইল দিলে নিজের দোকান চালু হবে</div><div class="mt">শেষ নামানো: এখনো হয়নি <span class="en">(Last download: never)</span></div></div>
+          <button class="btn wide-only">⤓ সেটআপ ফাইল নামান <span class="en">(Download setup file)</span></button>
+        </div>
+      </div>
+      <div class="footbar"><button class="btn">⤓ সেটআপ ফাইল নামান <span class="en">(Download)</span></button></div>
+    </div>
+  </div>
+</template>
+
+<template id="t-result" data-title="৭. Excel এর ফল (Import result)" data-note="Shown after an upload. Same numbers and reasons as the shop app's import (added / updated / skipped with line + reason). Option to download the skipped rows file.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main"><div class="topbar"><span class="ic">‹</span><div class="t">রাফিয়া টেলিকম</div><span class="ic">⋯</span></div><div class="content"><div class="ph"><div><div class="h1">রাফিয়া টেলিকম</div></div></div><div class="card" style="height:300px"></div></div></div>
+    <div class="dim"><div class="dialog">
+      <div class="grab"></div>
+      <h3>মাল আনা হলো <span class="en">(Products imported)</span></h3>
+      <div>
+        <div class="res-row"><span>নতুন <span class="en">(Added)</span></span><b style="color:var(--brand)">১৮৯</b></div>
+        <div class="res-row"><span>দাম বদলালো <span class="en">(Updated)</span></span><b>০</b></div>
+        <div class="res-row"><span>বাদ গেল <span class="en">(Skipped)</span></span><b style="color:var(--out)">৩</b></div>
+      </div>
+      <div class="mt" style="font-weight:600;color:var(--ink)">কেন বাদ গেল <span class="en">(Why skipped)</span></div>
+      <div>
+        <div class="skip">লাইন ১৪ · কার চার্জার ডুয়াল — পাইকারি দাম নেই</div>
+        <div class="skip">লাইন ৩৮ · (নাম নেই) — নাম দরকারি</div>
+        <div class="skip" style="border:0">লাইন ৭২ · ডেটা ক্যাবল ১মি — স্টকে লেখা “বিশ”</div>
+      </div>
+      <div class="row-btns"><button class="btn2">বাদ যাওয়া লাইন নামান <span class="en">(Skipped rows)</span></button><button class="btn">ঠিক আছে <span class="en">(OK)</span></button></div>
+    </div></div>
+  </div>
+</template>
+
+<template id="t-downloaded" data-title="৮. সেটআপ ফাইল নামানো হলো (Downloaded)" data-note="After download: success with the file name, what to send, and a ready WhatsApp text. The 'সেটআপ বাকি' label disappears.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main"><div class="topbar"><span class="ic">‹</span><div class="t">রাফিয়া টেলিকম</div><span class="ic">⋯</span></div><div class="content"><div class="ph"><div><div class="h1">রাফিয়া টেলিকম</div></div></div><div class="card" style="height:300px"></div></div></div>
+    <div class="dim"><div class="dialog">
+      <div class="grab"></div>
+      <div class="banner ok" style="margin:0">✓ ফাইল নামানো হলো · rafia-telecom.setup</div>
+      <div class="mt" style="color:var(--ink);font-size:14px">হোয়াটসঅ্যাপে মালিককে পাঠান <span class="en">(Send to the owner on WhatsApp)</span>:</div>
+      <div class="card" style="padding:10px 12px;font-size:13.5px;line-height:1.6">১. দোকান খাতা APK<br>২. rafia-telecom.setup<br>৩. মালিকের নম্বর: ০১৭১১-০০০০০০ · পিন আলাদা করে জানান</div>
+      <div class="row-btns"><button class="btn2">লেখা কপি করুন <span class="en">(Copy text)</span></button><button class="btn">ঠিক আছে <span class="en">(OK)</span></button></div>
+    </div></div>
+  </div>
+</template>
+
+<template id="t-more" data-title="৯. আরো কাজ — মোবাইল (⋯ More)" data-note="Mobile only: the shop page's ⋯ opens this sheet. On laptop the same two actions are buttons in the page header.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main"><div class="topbar"><span class="ic">‹</span><div class="t">রাফিয়া টেলিকম</div><span class="ic">⋯</span></div><div class="content"><div class="ph"><div><div class="h1">রাফিয়া টেলিকম</div><div class="sub">(On laptop these are header buttons — switch to Mobile to see this sheet in use.)</div></div></div><div class="card" style="height:300px"></div></div></div>
+    <div class="dim"><div class="dialog">
+      <div class="grab"></div>
+      <h3>আরো কাজ <span class="en">(More)</span></h3>
+      <div class="card">
+        <div class="up"><span class="ui">🔑</span><div class="grow">মালিকের পিন রিসেট <span class="en">(Reset owner PIN)</span></div></div>
+        <div class="up"><span class="ui" style="background:var(--out-bg);color:var(--out-strong)">⏸</span><div class="grow" style="color:var(--out)">দোকান বন্ধ করুন <span class="en">(Suspend shop)</span></div></div>
+      </div>
+    </div></div>
+  </div>
+</template>
+
+<template id="t-suspend" data-title="১০. দোকান বন্ধ (Suspend)" data-note="Reason required. A suspended shop is read-only: it can log in and view, but cannot create or change anything.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main"><div class="topbar"><span class="ic">‹</span><div class="t">রাফিয়া টেলিকম</div><span class="ic">⋯</span></div><div class="content"><div class="ph"><div><div class="h1">রাফিয়া টেলিকম</div></div></div><div class="card" style="height:300px"></div></div></div>
+    <div class="dim"><div class="dialog">
+      <div class="grab"></div>
+      <h3>দোকান বন্ধ করবেন? <span class="en">(Suspend shop?)</span></h3>
+      <div class="mt" style="font-size:13.5px">রাফিয়া টেলিকম শুধু দেখতে পারবে — নতুন বিক্রি বা কোনো কিছু বদলাতে পারবে না। পরে আবার চালু করা যাবে।<br><span class="en">(Read-only: can view, cannot create or change anything. Can be reactivated.)</span></div>
+      <div class="field"><span class="lbl">কারণ * <span class="en">(Reason)</span></span><div class="in focus"><span class="ph-text">যেমন: বিল দেয়নি</span></div></div>
+      <div class="row-btns"><button class="btn2">বাতিল <span class="en">(Cancel)</span></button><button class="btn2 btn-danger">বন্ধ করুন <span class="en">(Suspend)</span></button></div>
+    </div></div>
+  </div>
+</template>
+
+<template id="t-pin" data-title="১১. মালিকের পিন রিসেট (Reset PIN)" data-note="Only after calling the owner's registered phone (auth.md rule 37). Sets a temporary PIN; the owner must change it at his next login. Before go-live: the phone still uses the old PIN until 'যুক্ত হোন'; tell the owner the new PIN for that step.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main"><div class="topbar"><span class="ic">‹</span><div class="t">রাফিয়া টেলিকম</div><span class="ic">⋯</span></div><div class="content"><div class="ph"><div><div class="h1">রাফিয়া টেলিকম</div></div></div><div class="card" style="height:300px"></div></div></div>
+    <div class="dim"><div class="dialog">
+      <div class="grab"></div>
+      <h3>মালিকের পিন রিসেট <span class="en">(Reset owner PIN)</span></h3>
+      <div class="banner warn" style="margin:0">আগে মালিকের নম্বরে ফোন করে নিশ্চিত হন · ০১৭১১-০০০০০০</div>
+      <div class="field"><span class="lbl">নতুন অস্থায়ী পিন — ৪ সংখ্যা * <span class="en">(Temporary PIN)</span></span><div class="in focus">৫৬৭৮</div><span class="mt">পরের লগইনে মালিককে নিজের পিন দিতে হবে <span class="en">(Owner sets his own PIN at next login)</span></span></div>
+      <div class="row-btns"><button class="btn2">বাতিল <span class="en">(Cancel)</span></button><button class="btn">রিসেট করুন <span class="en">(Reset)</span></button></div>
+    </div></div>
+  </div>
+</template>
+
+<template id="t-suspended" data-title="১২. বন্ধ দোকান (Suspended shop)" data-note="A suspended shop's page: red banner with reason, who and when; 'আবার চালু করুন' (Reactivate). Menus and data stay visible.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main">
+      <div class="topbar"><span class="ic">‹</span><div class="t">শাপলা টেলিকম<small>সাদেক · ০১৭১১-০০০০০১</small></div><span class="ic">⋯</span></div>
+      <div class="content">
+        <div class="ph"><div><div class="h1"><a class="back" href="#">‹</a> শাপলা টেলিকম <span class="tag t-off">বন্ধ (Suspended)</span></div><div class="sub">মালিক সাদেক · ০১৭১১-০০০০০১ · নতুন বাজার</div></div>
+          <div class="ph-actions"><button class="btn">আবার চালু করুন <span class="en">(Reactivate)</span></button></div></div>
+        <div class="banner out">⏸ দোকান বন্ধ · কারণ: বিল দেয়নি · admin · ০৫/১২/২০২৬ <span class="en">(Suspended — read-only)</span></div>
+        <div class="tabs"><span class="on">মেনু <span class="en">(Menus)</span></span><span>ডেটা ও সেটআপ ফাইল <span class="en">(Data &amp; setup file)</span></span></div>
+        <div class="card" style="height:220px"></div>
+      </div>
+      <div class="footbar"><button class="btn">আবার চালু করুন <span class="en">(Reactivate)</span></button></div>
+    </div>
+  </div>
+</template>
+
+<template id="t-error" data-title="১৩. ত্রুটি (Errors)" data-note="Session expired → back to login with this banner. No internet / server down → banner at the top of any page with 'আবার চেষ্টা করুন'.">
+  <div class="app">
+    <aside class="side"><div class="brand"><div class="logo">খ</div>প্ল্যাটফর্ম</div><div class="nav on">▦ দোকান <span class="en">(Shops)</span></div><div class="side-foot">admin@dokankhata.com<br><a href="#">বের হন (Log out)</a></div></aside>
+    <div class="main">
+      <div class="topbar"><span class="ic">☰</span><div class="t">দোকান <span class="en" style="color:#CFE6D8">(Shops)</span></div></div>
+      <div class="content">
+        <div class="banner out">⚠ সার্ভারে যুক্ত হওয়া যাচ্ছে না <span class="en">(Cannot reach the server)</span><span style="flex:1"></span><button class="btn2" style="height:32px">আবার চেষ্টা করুন <span class="en">(Retry)</span></button></div>
+        <div class="banner warn">লগইনের মেয়াদ শেষ — আবার ঢুকুন <span class="en">(Session expired — log in again)</span></div>
+        <div class="card" style="height:260px"></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+(function () {
+  var tpls = Array.prototype.slice.call(document.querySelectorAll('template'));
+  var frame = document.getElementById('frame'), scaler = document.getElementById('scaler'), note = document.getElementById('note');
+  var holder = document.getElementById('screens');
+  var cur = 't-list', size = 'laptop';
+  tpls.forEach(function (t) {
+    var b = document.createElement('button'); b.textContent = t.dataset.title; b.dataset.id = t.id;
+    if (t.id === cur) b.className = 'on';
+    b.onclick = function () { cur = t.id; render(); };
+    holder.appendChild(b);
+  });
+  document.querySelectorAll('[data-size]').forEach(function (b) { b.onclick = function () { size = b.dataset.size; render(); }; });
+  function render() {
+    var t = document.getElementById(cur);
+    frame.className = 'frame ' + size;
+    frame.innerHTML = ''; frame.appendChild(t.content.cloneNode(true));
+    note.textContent = t.dataset.note || '';
+    holder.querySelectorAll('button').forEach(function (b) { b.className = b.dataset.id === cur ? 'on' : ''; });
+    document.querySelectorAll('[data-size]').forEach(function (b) { b.className = b.dataset.size === size ? 'on' : ''; });
+    var w = size === 'laptop' ? 1280 : 390, avail = Math.max(320, window.innerWidth - 40), s = Math.min(1, avail / w);
+    scaler.style.transform = 'scale(' + s + ')'; scaler.style.width = w + 'px'; scaler.style.height = (800 * s) + 'px';
+  }
+  window.addEventListener('resize', render);
+  render();
+})();
+</script>
+</body>
+</html>
